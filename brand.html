@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Spare Part | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="The Electronic Hospital Logo">
+                    <span>The Electronic Hospital</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active" id="brand-name-crumb">Brand</a>
+                </div>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero"
+        style="min-height: auto; height: auto; padding: 120px 0 10px; text-align: center; background: #f8f9fa;">
+        <div class="container">
+            <h1 id="brand-title" class="animate-fade-in" style="margin-bottom: 10px;">Select Part</h1>
+            <p class="animate-fade-in delay-100" style="color: var(--text-muted);">Choose the component you need to
+                replace.</p>
+        </div>
+    </section>
+
+    <section style="padding-top: 20px;">
+        <div class="container">
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <!-- Spare Categories -->
+                <div class="glass-card animate-scale-in delay-100" onclick="selectSpare('Display')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-mobile-alt"
+                        style="font-size: 2.5rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h3>Display / Screen</h3>
+                </div>
+
+                <div class="glass-card animate-scale-in delay-200" onclick="selectSpare('Battery')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-battery-full"
+                        style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                    <h3>Battery</h3>
+                </div>
+
+                <div class="glass-card animate-scale-in delay-300" onclick="selectSpare('Camera')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-camera" style="font-size: 2.5rem; color: #333; margin-bottom: 15px;"></i>
+                    <h3>Camera Module</h3>
+                </div>
+
+                <div class="glass-card animate-scale-in delay-100" onclick="selectSpare('Charging Port')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-plug" style="font-size: 2.5rem; color: #ffbc00; margin-bottom: 15px;"></i>
+                    <h3>Charging Port</h3>
+                </div>
+
+                <div class="glass-card animate-scale-in delay-200" onclick="selectSpare('Speaker')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-volume-up" style="font-size: 2.5rem; color: #6ab04c; margin-bottom: 15px;"></i>
+                    <h3>Speaker / Mic</h3>
+                </div>
+
+                <div class="glass-card animate-scale-in delay-300" onclick="selectSpare('Motherboard')"
+                    style="cursor: pointer; text-align: center; padding: 25px 0;">
+                    <i class="fas fa-microchip" style="font-size: 2.5rem; color: #4834d4; margin-bottom: 15px;"></i>
+                    <h3>Motherboard</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/ui.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const brand = urlParams.get('name') || 'Brand';
+        const model = urlParams.get('model');
+
+        // If a model is selected, show that. Otherwise show Brand.
+        if (model) {
+            document.getElementById('brand-title').innerText = `${model} Spares`;
+            document.getElementById('brand-name-crumb').innerText = model;
+        } else {
+            document.getElementById('brand-title').innerText = `${brand} Spares`;
+            document.getElementById('brand-name-crumb').innerText = brand;
+        }
+
+        function selectSpare(type) {
+            let url = `quality.html?brand=${brand}&part=${type}`;
+            if (model) {
+                url += `&model=${encodeURIComponent(model)}`;
+            }
+            window.location.href = url;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="background: #f1f2f6;">
+
+    <div style="display: flex;">
+        <!-- Sidebar -->
+        <aside
+            style="width: 250px; background:#4260dc; color: white; min-height: 100vh; padding: 20px; position: fixed;">
+            <div style="margin-bottom: 40px; display: flex; align-items: center; gap: 10px;">
+                <img src="assets/logo.png" style="width: 30px; filter: invert(1);">
+                <h3>Admin Panel</h3>
+            </div>
+
+            <ul style="display: flex; flex-direction: column; gap: 15px;">
+                <li onclick="window.location.href='admin-dashboard.html'"
+                    style="padding: 10px; background: rgba(255,255,255,0.1); border-radius: 8px; cursor: pointer;"><i
+                        class="fas fa-chart-line" style="width: 30px;"></i> Dashboard</li>
+                <li onclick="window.location.href='manage-products.html'"
+                    style="padding: 10px; cursor: pointer; opacity: 0.7;"><i class="fas fa-box"
+                        style="width: 30px;"></i> Products</li>
+                <li onclick="showToast('Order Management coming soon')"
+                    style="padding: 10px; cursor: pointer; opacity: 0.7;"><i class="fas fa-shopping-bag"
+                        style="width: 30px;"></i> Orders</li>
+                <li onclick="showToast('User Management coming soon')"
+                    style="padding: 10px; cursor: pointer; opacity: 0.7;"><i class="fas fa-users"
+                        style="width: 30px;"></i> Users</li>
+                <li onclick="resetDashboardData()"
+                    style="padding: 10px; cursor: pointer; color: #d63031; font-weight: 500;"><i
+                        class="fas fa-trash-alt" style="width: 30px;"></i> Reset Data</li>
+            </ul>
+
+            <button onclick="localStorage.removeItem('adminInfo'); window.location.href='admin.html'"
+                style="margin-top: auto; width: 100%; padding: 10px; background: #d63031; color: white; border: none; border-radius: 5px; cursor: pointer; position: absolute; bottom: 20px; left: 20px; width: 210px;">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main style="margin-left: 250px; padding: 40px; width: 100%;">
+            <h1 class="animate-fade-in" style="margin-bottom: 30px;">Dashboard Overview</h1>
+
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div class="glass-card animate-scale-in delay-100" style="background: white;">
+                    <h3>Total Revenue</h3>
+                    <p id="total-revenue" style="font-size: 2rem; font-weight: bold; color: green; margin-top: 10px;">₹0
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Real-time Data</p>
+                </div>
+                <div class="glass-card animate-scale-in delay-200" style="background: white;">
+                    <h3>Total Orders</h3>
+                    <p id="total-orders" style="font-size: 2rem; font-weight: bold; color: blue; margin-top: 10px;">0
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Processing</p>
+                </div>
+                <div class="glass-card animate-scale-in delay-300" style="background: white;">
+                    <h3>Low Stock Alerts</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: red; margin-top: 10px;">0</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Stock Level OK</p>
+                </div>
+                <div class="glass-card animate-scale-in delay-100" style="background: white;">
+                    <h3>Active Users</h3>
+                    <p style="font-size: 2rem; font-weight: bold; color: orange; margin-top: 10px;">1</p>
+                </div>
+            </div>
+
+
+
+            <div class="glass-card animate-fade-in delay-200" style="background: white; padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Sales Analytics</h3>
+                <canvas id="salesChart" style="max-height: 400px;"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script>
+        // Check Admin Auth
+        if (!localStorage.getItem('adminInfo')) {
+            window.location.href = 'admin.html';
+        }
+
+
+
+
+
+
+
+        // Calculate Stats
+        const allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+        const totalRevenue = allOrders.reduce((sum, order) => sum + order.total, 0);
+
+        document.getElementById('total-revenue').innerText = formatCurrency(totalRevenue);
+        document.getElementById('total-orders').innerText = allOrders.length;
+
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Weekly Sales (INR)',
+                    data: [0, 0, 0, 0, 0, 0, totalRevenue], // Mock mapping purely for demo
+                    borderColor: 'rgb(75, 192, 192)',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                }
+            }
+        });
+
+        // Reset Data Function
+        const resetDashboardData = () => {
+            if (confirm('Are you sure you want to reset all dashboard data? This cannot be undone.')) {
+                localStorage.removeItem('allOrders');
+                showToast('Dashboard Data Reset', 'info');
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+
+</html>

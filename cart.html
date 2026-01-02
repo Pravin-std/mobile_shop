@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="Logo">
+                    <span>The Electronic Hospital</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active">Cart</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="padding-top: 100px;">
+        <div class="container">
+            <h1 class="animate-fade-in">Your Cart</h1>
+
+            <div id="cart-items" style="margin-top: 40px;">
+                <!-- Items will be injected here -->
+                <p class="animate-fade-in delay-100">Your cart is empty.</p>
+            </div>
+
+            <div id="cart-summary" class="glass-card animate-fade-in delay-200"
+                style="margin-top: 40px; text-align: right; display: none;">
+                <h2>Total: <span id="cart-total">₹0</span></h2>
+                <button class="btn btn-primary" onclick="checkout()" style="margin-top: 20px;">Proceed to
+                    Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/ui.js"></script>
+    <script>
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartSummary = document.getElementById('cart-summary');
+        const cartTotalFn = document.getElementById('cart-total');
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="animate-fade-in">Your cart is empty.</p>';
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            cartSummary.style.display = 'block';
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="glass-card" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding: 20px;">
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                             <img src="${item.image}" alt="Product" style="width: 50px; height: 50px; object-fit: contain;">
+                             <div>
+                                <h3>${item.name}</h3>
+                                <p style="color: var(--text-muted);">${item.quality}</p>
+                             </div>
+                        </div>
+                        <div style="text-align: right;">
+                             <h3 style="color: var(--primary-color);">₹${item.price}</h3>
+                             <button style="background: none; border: none; color: red; cursor: pointer; margin-top: 5px;" onclick="removeItem(${index})"><i class="fas fa-trash"></i> Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = html;
+            cartTotalFn.innerText = formatCurrency(total);
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cartItems', JSON.stringify(cart));
+            renderCart();
+            showToast('Item removed');
+        }
+
+        function checkout() {
+            const user = getUser();
+            if (!user) {
+                showToast('Please login to checkout', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=cart';
+                }, 1500);
+            } else {
+                // Save Order to LocalStorage for Admin Dashboard to see
+                const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+                const allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+
+                const newOrder = {
+                    id: 'ORD-' + Date.now(),
+                    user: user.email,
+                    items: cart,
+                    total: cart.reduce((sum, item) => sum + item.price, 0),
+                    date: new Date().toLocaleDateString(),
+                    status: 'Processing'
+                };
+
+                allOrders.push(newOrder);
+                localStorage.setItem('allOrders', JSON.stringify(allOrders));
+
+                // Clear Cart
+                localStorage.removeItem('cartItems');
+
+                showToast('Order Placed Successfully!');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            }
+        }
+
+        renderCart();
+    </script>
+</body>
+
+</html>

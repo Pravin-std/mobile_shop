@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Model | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="The Electronic Hospital Logo">
+                    <span>The Electronic Hospital</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active" id="brand-crumb">Brand</a>
+                </div>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero"
+        style="min-height: auto; height: auto; padding: 120px 0 20px; text-align: center; background: #f8f9fa;">
+        <div class="container">
+            <h1 id="brand-title" class="animate-fade-in" style="margin-bottom: 10px;">Select Model</h1>
+            <p class="animate-fade-in delay-100" style="color: var(--text-muted);">Choose your specific device model.
+            </p>
+        </div>
+    </section>
+
+    <section style="padding-top: 20px;">
+        <div class="container">
+            <div id="models-grid" class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <!-- Models will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/ui.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const brand = urlParams.get('brand');
+
+            if (!brand) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('brand-title').innerText = `Select ${brand} Product`;
+            document.getElementById('brand-crumb').innerText = brand;
+
+            const grid = document.getElementById('models-grid');
+            grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Loading products...</p>';
+
+            try {
+                // Fetch all products (in a real app, use a filter API endpoint)
+                const res = await fetch('/api/products');
+                const json = await res.json();
+
+                // Filter client-side
+                const products = json.data.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+
+                // Group by Model
+                const uniqueModels = [...new Set(products.map(p => p.model).filter(m => m))];
+
+                grid.innerHTML = '';
+
+                if (uniqueModels.length === 0) {
+                    // If no models defined but products exist (legacy data), show them directly or show empty
+                    // For now, show empty or fallback to old behavior if no model field
+                    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px;"><p style="font-size: 1.2rem; color: #666;">No models found for this brand.</p><a href="index.html" class="btn btn-secondary" style="margin-top:20px;">Go Back</a></div>';
+                } else {
+                    uniqueModels.forEach((model, index) => {
+                        const card = document.createElement('a');
+                        card.href = `parts.html?brand=${encodeURIComponent(brand)}&model=${encodeURIComponent(model)}`;
+                        card.className = `glass-card animate-scale-in`;
+                        card.style.animationDelay = `${index * 0.05}s`;
+                        card.style.display = 'flex';
+                        card.style.flexDirection = 'column';
+                        card.style.alignItems = 'center';
+                        card.style.justifyContent = 'center';
+                        card.style.padding = '30px 20px';
+                        card.style.textAlign = 'center';
+                        card.style.cursor = 'pointer';
+                        card.style.textDecoration = 'none';
+
+                        card.innerHTML = `
+                            <i class="fas fa-mobile-alt" style="font-size: 2.5rem; margin-bottom: 15px; color: var(--primary-color);"></i>
+                            <h4 style="margin:0; font-weight: 600; color: #333;">${model}</h4>
+                            <p style="margin-top: 5px; color: #666; font-size: 0.9rem;">Select to view parts</p>
+                        `;
+                        grid.appendChild(card);
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = '<p style="color: red; text-align: center; grid-column: 1/-1;">Error loading products. Ensure backend is running.</p>';
+            }
+        });
+    </script>
+</body>
+
+</html>

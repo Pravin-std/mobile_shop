@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f0f2f5;">
+        <div class="glass-card animate-scale-in"
+            style="width: 100%; max-width: 400px; padding: 40px; text-align: center;">
+            <div style="margin-bottom: 30px;">
+                <h2>Verify Email</h2>
+                <p style="color: var(--text-muted);">Enter the 6-digit code sent to your email.</p>
+            </div>
+
+            <form id="otp-form">
+                <input type="text" id="otp" placeholder="Enter OTP (e.g. 123456)" maxlength="6"
+                    style="letter-spacing: 5px; text-align: center; font-size: 1.5rem;" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Verify</button>
+            </form>
+
+            <div style="margin-top: 20px;">
+                <button class="btn btn-secondary" style="font-size: 0.8rem;">Resend OTP</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script>
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const otp = document.getElementById('otp').value;
+            if (otp.length === 6) {
+                showToast('Email Verified Successfully!');
+                setTimeout(() => {
+                    const tempEmail = localStorage.getItem('tempEmail') || "user@example.com";
+                    const mockUser = {
+                        name: "New User",
+                        email: tempEmail,
+                        token: "mock-jwt-token"
+                    };
+                    localStorage.setItem('userInfo', JSON.stringify(mockUser));
+                    localStorage.removeItem('tempEmail');
+                    window.location.href = 'index.html';
+                }, 1500);
+            } else {
+                showToast('Invalid OTP', 'error');
+            }
+        });
+    </script>
+</body>
+
+</html>

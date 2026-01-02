@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f0f2f5;">
+        <div class="glass-card animate-scale-in" style="width: 100%; max-width: 400px; padding: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="assets/logo.png" alt="Logo" style="height: 60px; margin: 0 auto 10px;">
+                <h2>Create Account</h2>
+                <p style="color: var(--text-muted);">Join The Electronic Hospital</p>
+            </div>
+
+            <form id="register-form">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Register</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="login.html" style="color: var(--primary-color);">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            // Simulate OTP flow
+            localStorage.setItem('tempEmail', email);
+            window.location.href = 'otp.html';
+        });
+    </script>
+</body>
+
+</html>

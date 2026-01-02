@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Electronic Hospital | Premium Mobile Spares</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center;">
+                <!-- Logo (Left) -->
+                <a href="index.html" class="logo animate-fade-in" style="flex: 0 0 auto;">
+                    <img src="assets/logo.png" alt="The Electronic Hospital Logo">
+                    <span>The Electronic Hospital</span>
+                </a>
+
+                <!-- Navigation (Center) -->
+                <div class="nav-links animate-fade-in delay-100"
+                    style="flex: 1; justify-content: center; display: flex; gap: 30px;">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="#" id="shop-btn">Shop</a>
+                    <a href="#brands">Brands</a>
+                </div>
+
+                <!-- Social & Icons (Right) -->
+                <div class="nav-icons animate-fade-in delay-200"
+                    style="flex: 0 0 auto; display: flex; align-items: center; gap: 20px;">
+                    <!-- Social Media -->
+                    <a href="https://www.instagram.com/the.electronic.hospital?igsh=OTl4djM5NmJ3OG51" target="_blank"
+                        class="nav-icon" title="Instagram">
+                        <i class="fab fa-instagram" style="font-size: 1.4rem;"></i>
+                    </a>
+                    <a href="https://wa.me/916379222101" target="_blank" class="nav-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i>
+                    </a>
+
+                    <div style="width: 1px; height: 20px; background: #ddd; margin: 0 5px;"></div>
+
+                    <a href="cart.html" class="nav-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                    <a href="login.html" class="nav-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slides populated by JS or static -->
+            <div class="slide active" style="background-image: url('assets/offer1.png');"></div>
+            <div class="slide" style="background-image: url('assets/offer2.png');"></div>
+            <div class="slide" style="background-image: url('assets/offer3.png');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title animate-scale-in">
+                Repair. Replace. Restore.
+            </h1>
+            <p class="hero-subtitle animate-fade-in delay-100">
+                The premium digital hospital for your electronics.
+            </p>
+            <div class="cta-group animate-fade-in delay-200">
+                <a href="#brands" class="btn btn-hero-primary">Shop Now</a>
+                <a href="#offers" class="btn btn-hero-secondary" style="margin-left: 15px;">Explore Spares</a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down" style="font-size: 2rem; color: rgba(255,255,255,0.6);"></i>
+        </div>
+    </section>
+
+    <!-- Store Category Section -->
+    <section id="store-categories" class="store-section">
+        <div class="container">
+            <div class="store-header">
+                <h1 class="store-title">Store. <span class="store-subtitle">The best way to buy the products you
+                        love.</span></h1>
+            </div>
+
+            <div class="category-grid">
+                <!-- Mobile -->
+                <a href="#brands" class="category-item animate-fade-in delay-100">
+                    <div class="category-image-wrapper">
+                        <img src="assets/categories/mobile.png" alt="Mobile Phones">
+                    </div>
+                    <span class="category-name">iPhone</span>
+                </a>
+
+                <!-- Laptop -->
+                <a href="#" class="category-item animate-fade-in delay-200">
+                    <div class="category-image-wrapper">
+                        <img src="assets/categories/laptop.png" alt="Laptops">
+                    </div>
+                    <span class="category-name">Mac</span>
+                </a>
+
+                <!-- TV -->
+                <a href="#" class="category-item animate-fade-in delay-300">
+                    <div class="category-image-wrapper">
+                        <img src="assets/categories/tv.png" alt="TVs">
+                    </div>
+                    <span class="category-name">TV & Home</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Slider -->
+    <!-- Exclusive Offers / Spares -->
+    <!-- Exclusive Offers / Spares -->
+    <section id="offers" style="padding: 10px 0;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <h2 class="reveal" style="margin-bottom: 5px;">Exclusive Offers & Spares</h2>
+                <p class="reveal delay-100" style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                    High-quality original spare parts and accessories at unbeatable prices.
+                </p>
+            </div>
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+
+                <div class="glass-card animate-float delay-100"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 20px; text-align: center;">
+                    <i class="fas fa-battery-full"
+                        style="font-size: 2.5rem; margin-bottom: 15px; color: var(--accent-color);"></i>
+                    <h3 style="margin-bottom: 5px;">Battery Sale</h3>
+                    <p style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">Up to 50% Off</p>
+                </div>
+
+                <div class="glass-card animate-float delay-200"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 20px; text-align: center;">
+                    <i class="fas fa-tools"
+                        style="font-size: 2.5rem; margin-bottom: 15px; color: var(--primary-color);"></i>
+                    <h3 style="margin-bottom: 5px;">Screen Replace</h3>
+                    <p style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">Free Installation Kit</p>
+                </div>
+
+                <div class="glass-card animate-float delay-300"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 20px; text-align: center;">
+                    <i class="fas fa-headphones" style="font-size: 2.5rem; margin-bottom: 15px; color: #6ab04c;"></i>
+                    <h3 style="margin-bottom: 5px;">Accessories</h3>
+                    <p style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">Buy 1 Get 1 Free</p>
+                </div>
+
+                <div class="glass-card animate-float delay-100"
+                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 25px 20px; text-align: center;">
+                    <i class="fas fa-gift" style="font-size: 2.5rem; margin-bottom: 15px; color: #FF9F43;"></i>
+                    <h3 style="margin-bottom: 5px;">Mega Festival</h3>
+                    <p style="color: var(--text-muted); font-weight: 500; font-size: 0.9rem;">Flat 30% Off</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands" style="background: white;">
+        <div class="container">
+            <h2 class="reveal" style="text-align: center; margin-bottom: 60px;">Select Your Brand</h2>
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px;">
+
+                <a href="models.html?brand=Samsung" class="glass-card brand-card medium-brand animate-float delay-100">
+                    <img src="assets/brands/samsung.png?v=4" alt="Samsung">
+                    <div class="brand-info">
+                        <h4>Samsung</h4>
+                    </div>
+                </a>
+
+                <a href="models.html?brand=Apple" class="glass-card brand-card medium-brand animate-float delay-200">
+                    <img src="assets/brands/apple.png?v=4" alt="Apple">
+                    <div class="brand-info">
+                        <h4>Apple</h4>
+                    </div>
+                </a>
+
+                <a href="models.html?brand=Redmi" class="glass-card brand-card small-brand animate-float delay-300">
+                    <img src="assets/brands/redmi.png?v=2" alt="Redmi">
+                    <div class="brand-info">
+                        <h4>Redmi</h4>
+                    </div>
+                </a>
+
+                <a href="models.html?brand=Vivo" class="glass-card brand-card small-brand animate-float delay-100">
+                    <img src="assets/brands/vivo.png?v=2" alt="Vivo">
+                    <div class="brand-info">
+                        <h4>Vivo</h4>
+                    </div>
+                </a>
+
+                <a href="models.html?brand=Oppo" class="glass-card brand-card small-brand animate-float delay-200">
+                    <img src="assets/brands/oppo.png?v=2" alt="Oppo">
+                    <div class="brand-info">
+                        <h4>Oppo</h4>
+                    </div>
+                </a>
+
+                <a href="models.html?brand=Realme" class="glass-card brand-card small-brand animate-float delay-300">
+                    <img src="assets/brands/realme.png?v=2" alt="Realme">
+                    <div class="brand-info">
+                        <h4>Realme</h4>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #333; color: white; padding: 40px 0; margin-top: 60px;">
+        <div class="container" style="text-align: center;">
+            <p>&copy; 2025 The Electronic Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <!-- Scripts -->
+
+    <script src="js/ui.js"></script>
+    <script src="js/shop.js"></script>
+    <script>
+        // Check for User Login
+        const user = getUser();
+        if (user) {
+            document.querySelector('.fa-user-circle').parentElement.href = 'dashboard.html';
+        }
+    </script>
+</body>
+
+</html>

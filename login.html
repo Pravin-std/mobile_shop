@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #f0f2f5;">
+        <div class="glass-card animate-scale-in" style="width: 100%; max-width: 400px; padding: 40px;">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <img src="assets/logo.png" alt="Logo" style="height: 60px; margin: 0 auto 10px;">
+                <h2>Welcome Back</h2>
+                <p style="color: var(--text-muted);">Sign in to your account</p>
+            </div>
+
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Login</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="register.html" style="color: var(--primary-color);">Create Account</a>
+                <br>
+                <a href="#" style="font-size: 0.9rem; color: var(--text-muted);">Forgot Password?</a>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="admin.html" style="font-size: 0.8rem; color: var(--text-muted);">Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simple validation simulation
+            if (email && password) {
+                // In real scenario, fetch('/api/auth/login', ...)
+                // Here we simulate successful login
+                const mockUser = {
+                    name: "John Doe",
+                    email: email,
+                    token: "mock-jwt-token"
+                };
+
+                localStorage.setItem('userInfo', JSON.stringify(mockUser));
+                showToast('Login Successful');
+
+                setTimeout(() => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirect = urlParams.get('redirect') || 'index.html';
+                    window.location.href = redirect;
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>

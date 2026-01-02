@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Quality | The Electronic Hospital</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="The Electronic Hospital Logo">
+                    <span>The Electronic Hospital</span>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="#" class="active">Quality Selection</a>
+                </div>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="badge"
+                            id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="padding: 120px 0 20px; text-align: center; min-height: auto; height: auto;">
+        <div class="container">
+            <h1 id="part-title" class="animate-fade-in" style="margin-bottom: 10px;">Select Quality</h1>
+            <p class="animate-fade-in delay-100" style="color: var(--text-muted);">Choose the quality grade that fits
+                your budget and needs.</p>
+        </div>
+    </section>
+
+    <section style="padding-top: 20px;">
+        <div class="container">
+            <div class="grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+
+                <!-- Original -->
+                <div class="glass-card animate-scale-in delay-100"
+                    style="border: 2px solid var(--primary-color); position: relative;">
+                    <div
+                        style="position: absolute; top: -15px; right: 20px; background: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
+                        BEST CHOICE</div>
+                    <h2 style="margin-bottom: 20px; color: var(--primary-color);">Original / OEM</h2>
+                    <ul style="margin-bottom: 30px; text-align: left; padding-left: 20px;">
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> 100% Genuine Parts</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> 1 Year Warranty</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> Highest Durability</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> Factory Color Accuracy</li>
+                    </ul>
+                    <h3 style="margin-bottom: 20px;">₹4,500</h3>
+                    <button class="btn btn-primary" onclick="addToCart('Original', 4500)">Add to Cart</button>
+                </div>
+
+                <!-- 1st Quality -->
+                <div class="glass-card animate-scale-in delay-200">
+                    <h2 style="margin-bottom: 20px;">1st Quality</h2>
+                    <ul style="margin-bottom: 30px; text-align: left; padding-left: 20px;">
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> high Quality Copy</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> 6 Months Warranty</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> Good Brightness</li>
+                        <li><i class="fas fa-minus-circle" style="color: orange;"></i> Slightly Less Durable</li>
+                    </ul>
+                    <h3 style="margin-bottom: 20px;">₹2,800</h3>
+                    <button class="btn btn-secondary" onclick="addToCart('1st Quality', 2800)">Add to Cart</button>
+                </div>
+
+                <!-- 2nd Quality -->
+                <div class="glass-card animate-scale-in delay-300">
+                    <h2 style="margin-bottom: 20px; color: var(--text-muted);">2nd Quality</h2>
+                    <ul style="margin-bottom: 30px; text-align: left; padding-left: 20px;">
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> Budget Friendly</li>
+                        <li><i class="fas fa-check-circle" style="color: green;"></i> No Warranty</li>
+                        <li><i class="fas fa-exclamation-circle" style="color: orange;"></i> Average Brightness</li>
+                        <li><i class="fas fa-minus-circle" style="color: red;"></i> Low Drop Resistance</li>
+                    </ul>
+                    <h3 style="margin-bottom: 20px;">₹1,500</h3>
+                    <button class="btn btn-secondary" onclick="addToCart('2nd Quality', 1500)">Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="js/ui.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const brand = urlParams.get('brand');
+            const model = urlParams.get('model');
+            const category = urlParams.get('category'); // This acts as the part type
+
+            if (!brand || !model || !category) {
+                // Fallback for direct access or legacy links (though we changed flow)
+                // window.location.href = 'index.html';
+                // Keeping it loose for testing if needed, but best to redirect if critical params missing
+            }
+
+            document.getElementById('part-title').innerText = `Select Quality for ${model} ${category}`;
+
+            const container = document.querySelector('.grid');
+            container.innerHTML = '<p style="text-align: center; width: 100%; grid-column: 1/-1;">Loading details...</p>';
+
+            try {
+                const res = await fetch('/api/products');
+                const json = await res.json();
+
+                // Filter matching products
+                const qualityOptions = json.data.filter(p =>
+                    p.brand.toLowerCase() === brand.toLowerCase() &&
+                    p.model === model &&
+                    p.category === category
+                );
+
+                container.innerHTML = '';
+
+                if (qualityOptions.length === 0) {
+                    container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px;"><p style="font-size: 1.2rem; color: #666;">No quality options found for this part.</p><a href="parts.html?brand=' + brand + '&model=' + model + '" class="btn btn-secondary" style="margin-top:20px;">Go Back</a></div>';
+                } else {
+                    qualityOptions.forEach((product, index) => {
+                        const card = document.createElement('div');
+                        card.className = `glass-card animate-scale-in`;
+                        card.style.animationDelay = `${index * 0.1}s`;
+
+                        // Determine quality display
+                        let qualityLabel = product.quality || 'Standard';
+                        let isOriginal = qualityLabel.toLowerCase().includes('original');
+
+                        card.innerHTML = `
+                            ${isOriginal ? '<div style="background: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; width: fit-content; margin-bottom: 15px;">BEST CHOICE</div>' : ''}
+                            <h2 style="margin-bottom: 20px; color: ${isOriginal ? 'var(--primary-color)' : '#333'};">${qualityLabel}</h2>
+                            <ul style="margin-bottom: 30px; text-align: left; padding-left: 20px;">
+                                <li><i class="fas fa-check-circle" style="color: green;"></i> ${isOriginal ? '1 Year Warranty' : 'No Warranty (Check details)'}</li>
+                                <li><i class="fas fa-check-circle" style="color: green;"></i> ${isOriginal ? '100% Genuine' : 'Compatible Part'}</li>
+                                <li><i class="fas fa-info-circle" style="color: #0984e3;"></i> Stock: ${product.stock}</li>
+                            </ul>
+                            <h3 style="margin-bottom: 20px;">₹${product.price}</h3>
+                            <button class="btn btn-primary" onclick="addToCart('${product.name}', '${product.quality || 'Standard'}', ${product.price}, ${product.id})" ${product.stock <= 0 ? 'disabled style="opacity:0.5"' : ''}>Add to Cart</button>
+                         `;
+                        container.appendChild(card);
+                    });
+                }
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = '<p style="color:red; grid-column: 1/-1; text-align: center;">Error loading products.</p>';
+            }
+        });
+
+        function addToCart(name, quality, price, id) {
+            let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+            cart.push({
+                id: Date.now(),
+                productId: id,
+                name: name,
+                quality: quality,
+                price: price,
+                qty: 1
+            });
+            localStorage.setItem('cartItems', JSON.stringify(cart));
+
+            document.getElementById('cart-count').innerText = cart.length;
+            showToast(`${name} (${quality}) added to cart!`);
+        }
+
+        // Init cart count
+        const cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+    </script>
+</body>
+
+</html>
